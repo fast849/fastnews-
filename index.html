@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastNews | Classifiche Complete</title>
+    <style>
+        :root {
+            --fast-green: #2ecc71;
+            --dark-pitch: #1a1a1a;
+            --ucl: #4a90e2;
+            --b-retro: #e74c3c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f4; color: #333; }
+
+        header {
+            background: var(--dark-pitch);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--fast-green);
+        }
+
+        .logo { font-size: 26px; font-weight: 900; }
+        .logo span { color: var(--fast-green); }
+
+        .btn-news {
+            background: var(--fast-green); color: white; border: none;
+            padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;
+        }
+
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+
+        .header-table { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .full-rank-link { font-size: 13px; color: var(--fast-green); cursor: pointer; font-weight: bold; text-transform: uppercase; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 12px; color: #888; padding: 10px; }
+        td { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+        
+        /* Classi per zone classifica */
+        .ucl { border-left: 4px solid var(--ucl); }
+        .retro { border-left: 4px solid var(--b-retro); }
+        .promo { border-left: 4px solid var(--fast-green); }
+        
+        .hidden-row { display: none; }
+
+        /* Sidebar News */
+        #newsPanel {
+            position: fixed; right: -400px; top: 0; width: 350px; height: 100%;
+            background: white; z-index: 2000; transition: 0.4s; padding: 25px; box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+        }
+        #newsPanel.active { right: 0; }
+        .news-item { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 14px; }
+
+        .match { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #ddd; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">FAST<span>NEWS</span></div>
+    <button class="btn-news" onclick="toggleNews()">NEWS FLASH</button>
+</header>
+
+<div id="newsPanel">
+    <button onclick="toggleNews()" style="float:right; border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+    <h2 style="margin-top:20px;">Flash Mercato</h2><br>
+    <div class="news-item"><b>RINNOVO:</b> Lautaro Martinez firma fino al 2029 con l'Inter.</div>
+    <div class="news-item"><b>INFORTUNIO:</b> Problema muscolare per Kean, salta il Lecce.</div>
+    <div class="news-item"><b>MERCATO:</b> La Juve punta un nuovo difensore centrale per giugno.</div>
+</div>
+
+<div class="container">
+    
+    <div class="main-content">
+        <!-- SERIE A -->
+        <div class="card">
+            <div class="header-table">
+                <h2>Serie A</h2>
+                <span class="full-rank-link" onclick="toggleRows('serieA')">Mostra Tutta la Classifica</span>
+            </div>
+            <table>
+                <thead><tr><th>POS</th><th>SQUADRA</th><th>PT</th><th>G</th></tr></thead>
+                <tbody id="serieA-body">
+                    <tr class="ucl"><td>1</td><td><b>Inter</b></td><td>82</td><td>34</td></tr>
+                    <tr class="ucl"><td>2</td><td><b>Napoli</b></td><td>71</td><td>34</td></tr>
+                    <tr class="ucl"><td>3</td><td><b>Milan</b></td><td>68</td><td>34</td></tr>
+                    <tr class="ucl"><td>4</td><td><b>Juventus</b></td><td>65</td><td>34</td></tr>
+                    <!-- SQUADRE NASCOSTE -->
+                    <tr class="hidden-row"><td>5</td><td>Como</td><td>62</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>6</td><td>Roma</td><td>60</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>7</td><td>Lazio</td><td>59</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>8</td><td>Atalanta</td><td>57</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>9</td><td>Fiorentina</td><td>54</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>10</td><td>Torino</td><td>48</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>11</td><td>Bologna</td><td>45</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>12</td><td>Monza</td><td>42</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>13</td><td>Udinese</td><td>40</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>14</td><td>Empoli</td><td>38</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>15</td><td>Parma</td><td>35</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>16</td><td>Verona</td><td>32</td><td>34</td></tr>
+                    <tr class="hidden-row"><td>17</td><td>Cagliari</td><td>31</td><td>34</td></tr>
+                    <tr class="hidden-row retro"><td>18</td><td>Lecce</td><td>29</td><td>34</td></tr>
+                    <tr class="hidden-row retro"><td>19</td><td>Genoa</td><td>28</td><td>34</td></tr>
+                    <tr class="hidden-row retro"><td>20</td><td>Venezia</td><td>22</td><td>34</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SERIE B -->
+        <div class="card">
+            <div class="header-table">
+                <h2>Serie B</h2>
+                <span class="full-rank-link" onclick="toggleRows('serieB')">Mostra Tutta la Classifica</span>
+            </div>
+            <table>
+                <thead><tr><th>POS</th><th>SQUADRA</th><th>PT</th><th>G</th></tr></thead>
+                <tbody id="serieB-body">
+                    <tr class="promo"><td>1</td><td><b>Sassuolo</b></td><td>74</td><td>36</td></tr>
+                    <tr class="promo"><td>2</td><td><b>Pisa</b></td><td>71</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>3</td><td>Spezia</td><td>68</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>4</td><td>Cremonese</td><td>65</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>5</td><td>Bari</td><td>58</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>6</td><td>Palermo</td><td>56</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>7</td><td>Sampdoria</td><td>54</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>8</td><td>Brescia</td><td>52</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>9</td><td>Modena</td><td>49</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>10</td><td>Catanzaro</td><td>48</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>11</td><td>Cesena</td><td>47</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>12</td><td>Juve Stabia</td><td>45</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>13</td><td>Mantova</td><td>44</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>14</td><td>Reggiana</td><td>43</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>15</td><td>Salernitana</td><td>40</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>16</td><td>Sudtirol</td><td>39</td><td>36</td></tr>
+                    <tr class="hidden-row"><td>17</td><td>Carrarese</td><td>37</td><td>36</td></tr>
+                    <tr class="hidden-row retro"><td>18</td><td>Cittadella</td><td>35</td><td>36</td></tr>
+                    <tr class="hidden-row retro"><td>19</td><td>Cosenza</td><td>33</td><td>36</td></tr>
+                    <tr class="hidden-row retro"><td>20</td><td>Frosinone</td><td>30</td><td>36</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SIDEBAR PARTITE -->
+    <div class="sidebar">
+        <div class="card">
+            <h2 style="color:var(--fast-green)">Prossime Partite</h2>
+            <p style="margin-top:10px; font-weight:bold; font-size:12px; color:#888;">SERIE A</p>
+            <div class="match"><span>Inter - Torino</span> <b>Sab 18:00</b></div>
+            <div class="match"><span>Napoli - Roma</span> <b>Dom 20:45</b></div>
+            
+            <p style="margin-top:15px; font-weight:bold; font-size:12px; color:#888;">SERIE B</p>
+            <div class="match"><span>Bari - Sassuolo</span> <b>Sab 14:00</b></div>
+            <div class="match"><span>Pisa - Spezia</span> <b>Sab 16:15</b></div>
+            <div class="match"><span>Modena - Brescia</span> <b>Dom 15:00</b></div>
+            <div class="match"><span>Palermo - Sampdoria</span> <b>Dom 20:30</b></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleNews() {
+        document.getElementById('newsPanel').classList.toggle('active');
+    }
+
+    function toggleRows(id) {
+        const rows = document.querySelectorAll(`#${id}-body .hidden-row`);
+        const link = event.target;
+        
+        rows.forEach(row => {
+            if (row.style.display === "table-row") {
+                row.style.display = "none";
+                link.innerText = "Mostra Tutta la Classifica";
+            } else {
+                row.style.display = "table-row";
+                link.innerText = "Nascondi Classifica";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
